@@ -19,7 +19,18 @@ class Trie {
 
     insert(word) {
         // TODO Insert word symbol by symbol
+        let current = this.root;
 
+        for (let i = 0; i < word.length; i++) {
+            const char = word[i];
+
+            if (!current.children[char]) {
+                current.children[char] = new TrieNode(char);
+            }
+
+            current = current.children[char];
+        }
+        current.isWord = true;
     }
 
     hasNode(word){

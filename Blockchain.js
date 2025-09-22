@@ -23,19 +23,32 @@ class Blockchain {
     constructor() {
         
         this.chain = [
-             /* TODO 1: Create the genesis block here */ 
+            new Block("Генезис блок")
             ];
     }
 
     addBlock(block){
         // TODO 2 Compute block.previousHash = previousBlock.toHash()
-        this.chain.push(block)
+        block.previousHash = this.chain[this.chain.length - 1].toHash();
+        this.chain.push(block);
     }
 
     isValid(){
         // TODO 3 Check every block previous hash
+        for (let i = 1; i < this.chain.length; i++){
+            const currentBlock = this.chain[i];
+            const previousBlock = this.chain[i - 1];
+
+            const currentPreviousHash = Array.from(currentBlock.previousHash).join(',');
+            const previousBlockHash = Array.from(previousBlock.toHash()).join(',');
+
+            if (currentPreviousHash !== previousBlockHash) {
+                return false;
+            }
+        }
         return true;
     }
 }
 
 module.exports = { Block, Blockchain };
+
